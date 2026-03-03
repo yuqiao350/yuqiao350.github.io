@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>流水线业务全流程平台 · 修订版</title>
+    <!-- Inter & Font Awesome 6 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f7fd;
+            color: #1e293b;
+            line-height: 1.5;
+            padding: 2rem 1.8rem;
+        }
+        .container {
+            max-width: 1700px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.2rem;
+        }
+        .title-section h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #0a2c4e, #1e4f7a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+        .title-section .sub {
+            font-size: 1rem;
+            color: #3d637f;
+            margin-top: 0.3rem;
+            border-left: 4px solid #2a73b3;
+            padding-left: 1.2rem;
+        }
+        .big-nav {
+            display: flex;
+            gap: 1.2rem;
+        }
+        .big-nav-btn {
+            background: white;
+            border: none;
+            padding: 0.9rem 2.2rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1c4b7c;
+            box-shadow: 0 10px 18px -10px rgba(0,60,120,0.2);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: 0.2s;
+            border: 1px solid rgba(60, 130, 200, 0.3);
+        }
+        .big-nav-btn i {
+            font-size: 1.5rem;
+        }
+        .big-nav-btn:hover {
+            background: #1c4b7c;
+            color: white;
+            border-color: #1c4b7c;
+            transform: translateY(-3px);
+        }
+
+        .two-panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .panel {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 2.5rem;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 20px 40px -14px rgba(0,45,90,0.2), 0 0 0 1px rgba(255,255,255,0.7) inset;
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+        .panel h2 {
+            font-size: 1.9rem;
+            font-weight: 650;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 3px dashed #aec9e5;
+        }
+        .panel h2 i {
+            background: #1e4f7a;
+            color: white;
+            padding: 0.6rem;
+            border-radius: 20px;
+            font-size: 1.5rem;
+        }
+
+        .card-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .collapsible-card {
+            background: white;
+            border-radius: 1.8rem;
+            border: 1px solid #dbe6f2;
+            transition: all 0.2s;
+            cursor: pointer;
+            box-shadow: 0 5px 12px rgba(0,35,70,0.05);
+        }
+        .collapsible-card:hover {
+            border-color: #79b0e0;
+            box-shadow: 0 12px 22px rgba(25, 85, 150, 0.1);
+        }
+        .card-header {
+            padding: 1.2rem 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 650;
+            font-size: 1.25rem;
+            color: #163a5e;
+        }
+        .card-header i {
+            font-size: 1.7rem;
+            color: #2a73b3;
+            width: 2rem;
+        }
+        .card-header .arrow-icon {
+            margin-left: auto;
+            color: #7a9bc2;
+            transition: transform 0.3s;
+        }
+        .collapsible-card.active .card-header .arrow-icon {
+            transform: rotate(90deg);
+        }
+        .card-detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #f8fcff;
+            border-radius: 0 0 1.8rem 1.8rem;
+            border-top: 0px solid #cbddec;
+        }
+        .collapsible-card.active .card-detail {
+            max-height: 3500px;
+            border-top-width: 2px;
+            padding: 1.2rem 1.8rem 2rem;
+        }
+
+        .detail-content {
+            font-size: 0.95rem;
+            color: #1f3a54;
+        }
+        .detail-content h3 {
+            font-size: 1.2rem;
+            font-weight: 650;
+            margin: 1.4rem 0 0.8rem 0;
+            color: #0e3d66;
+            border-left: 6px solid #2670b0;
+            padding-left: 1rem;
+        }
+        .detail-content h4 {
+            font-weight: 600;
+            margin: 1.2rem 0 0.4rem;
+            color: #1d5482;
+        }
+        .module-block {
+            background: white;
+            border-radius: 1rem;
+            padding: 0.9rem 1.2rem;
+            margin: 0.8rem 0;
+            border: 1px solid #dde9f5;
+        }
+        .module-block p {
+            margin: 0.5rem 0;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .module-block strong {
+            min-width: 150px;
+            color: #104079;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.2rem 0;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 10px #cfddee;
+            font-size: 0.9rem;
+        }
+        th {
+            background: #1d4b77;
+            color: white;
+            font-weight: 500;
+            padding: 0.7rem 0.4rem;
+            text-align: left;
+        }
+        td {
+            background: white;
+            padding: 0.6rem 0.4rem;
+            border-bottom: 1px solid #d7e4f0;
+        }
+        .note-box {
+            background: #e4effa;
+            padding: 1rem 1.4rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            border-left: 5px solid #1d6fb0;
+        }
+        .inline-list {
+            list-style: none;
+            padding: 0;
+        }
+        .inline-list li {
+            margin: 0.6rem 0;
+            padding-left: 1.6rem;
+            position: relative;
+        }
+        .inline-list li:before {
+            content: "▹";
+            color: #1d6fb0;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        .footer-note {
+            margin-top: 2rem;
+            text-align: right;
+            color: #527a9f;
+            font-size: 0.9rem;
+        }
+        /* 无图片样式 */
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="title-section">
+            <h1><i class="fas fa-dna" style="background:linear-gradient(145deg,#0a2c4e,#1e4f7a); -webkit-background-clip:text; -webkit-text-fill-color:transparent;"></i> 流水线业务全流程平台 · 修订版</h1>
+            <div class="sub">原意完整 · 安装场景细化 · 打单内容完整 · 无图片</div>
+        </div>
+        <div class="big-nav">
+            <button class="big-nav-btn" id="nav-learn"><i class="fas fa-graduation-cap"></i> 业务知识学习模块</button>
+            <button class="big-nav-btn" id="nav-guide"><i class="fas fa-map-signs"></i> 业务流程指引模块</button>
+        </div>
+    </div>
+
+    <!-- 两大板块布局 -->
+    <div class="two-panels">
+        <!-- 左：业务知识学习板块 -->
+        <div class="panel" id="panel-learn">
+            <h2><i class="fas fa-brain"></i> 业务知识学习板块</h2>
+            <div class="card-stack">
+                <!-- T8流水线产品知识 -->
+                <div class="collapsible-card">
+                    <div class="card-header"><i class="fas fa-flask"></i> T8流水线产品知识 <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span></div>
+                    <div class="card-detail">
+                        <div class="detail-content">
+                            <h3>一、前处理部分</h3>
+                            <div class="module-block"><strong>倾倒式进样模块</strong> 处理能力：处理速度≥1000管/小时，料仓容量1000管；适配性：支持与样本气动传输系统连接；筛选/识别：可在上线前筛选错误样本管；相机识别条码、管高、管径、管帽颜色；尺寸：1375mm×600mm×1140mm。</div>
+                            <div class="module-block"><strong>进出样模块</strong> 处理能力：处理速度≥1000管/小时；装载配置：4个抽屉，3种样本架，最大装载720管样本；功能特点：进出样一体，支持抽屉、样本架分类、分区管理；适配样本管：13*75、13*100、16*75、16*100规格塑料采血管；识别能力：相机识别条码、管高、管径、管帽颜色，以及有无管帽、铝箔；尺寸：1600mm×1200mm×1140mm。</div>
+                            <div class="module-block"><strong>离心模块</strong> 处理能力：处理速度≥550管/小时（离心时间5分钟），一次离心容量80管；温控/调速：可自定义离心温度（-20℃至40℃）；配备两台离心机，离心机Ⅰ最高转速4700r/min（离心力4445×g），离心机Ⅱ最高转速4500r/min（离心力4392×g）；适配样本管：13*75、13*100、16*75、16*100规格塑料采血管；核心亮点：实时称重配平，无需配平管；离心机Ⅰ最大不平衡量20g，离心机Ⅱ45g；适配设备：蜀科离心机、海蒂诗离心机；尺寸：1600mm×1200mm×1140mm。</div>
+                            <div class="module-block"><strong>开盖模块</strong> 处理能力：处理速度≥1000管/小时；视觉识别：识别血清量、血清质量并分级，同时识别样本管规格；核心功能：旋转式开盖、局部负压抽气溶胶；紫外线灯消毒，保障生物安全；尺寸：1375mm×600mm×1140mm。</div>
+                            <div class="module-block"><strong>去膜模块</strong> 处理能力：处理速度≥500管/小时；适配样本管：13*75、13*100、16*75、16*100规格塑料采血管；尺寸：1375mm×600mm×730mm。</div>
+                            <h3>二、后处理部分</h3>
+                            <div class="module-block"><strong>封膜模块</strong> 处理能力：处理速度≥1000管/小时；封膜配置：定制密封铝膜卷，一卷可封膜≥20000个样本；适配样本管：13*75、13*100、16*75、16*100规格塑料采血管；尺寸：1375mm×600mm×730mm。</div>
+                            <div class="module-block"><strong>低温存储模块</strong> 处理能力：处理速度≥1000管/小时；单台存储单元可容纳15360个样本，支持级联扩展；存储条件：2℃~8℃低温存储，可自定义样本存储/丢弃时间；功能特点：支持线上/线下双通道存储/取出，可独立运行；组成单元：整理单元、低温存储单元、旁路模块3；各单元尺寸：整理单元：1510mm×1180mm×830mm；低温存储单元：2230mm×2440mm×1320mm。</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 赛默飞流水线产品知识（已删除“分析仪接口模块”） -->
+                <div class="collapsible-card">
+                    <div class="card-header"><i class="fas fa-robot"></i> 赛默飞流水线产品知识 <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span></div>
+                    <div class="card-detail">
+                        <div class="detail-content">
+                            <div class="module-block"><strong>自动上样分拣模块（BES）</strong> 含样本倾倒和识别模块（STIM）、料斗接口模块（BIM），支持管道式/倾倒式进样、管道传输，为流水线前处理核心模块。</div>
+                            <div class="module-block"><strong>料斗接口模块（BIM）</strong> 处理通量：750管/小时；容量：空运载器容量121个。</div>
+                            <div class="module-block"><strong>样本倾倒和识别模块（STIM）</strong> 处理通量：单分类模块使用2300管/小时；配合BIM处理750管/小时；容量：料斗内单次最多600管（支持不间断加载）；分类仓100管；操作界面：配备触摸屏；识别能力：支持所有常规条码；光谱仪检测管帽颜色；按条码、管盖颜色执行分类规则；适配试管：直径10-18mm，长度75-120mm；分类仓配置：基础2个，后续可拓展至最多10个。</div>
+                            <div class="module-block"><strong>整体工作流程：</strong> 1.样本批量倒入进料口，传送带转运，扫码器+光度计识别试管盖颜色和类型；2.空运载器在BIM加载位等待，STIM将样本加载至空运载器；3.BIM内对试管进行直径/高度测量、条码扫描、路径分配；4.运载器释放至主轨道，按分配路径运行至各模块。</div>
+                            <div class="module-block"><strong>进出样模块</strong> 处理通量：600管/小时；装载容量：480-800管；配置特点：4个可自定义样本抽屉盒（支持1+3、2+2、3+1、4+0、0+4模式）；支持标准及特殊样本架（罗氏、贝克曼、希森美康、思塔高），可多台扩容；适配性：支持医院各种尺寸采血管；核心功能：进样、分类、错误样本处理、缓冲（等待检测结果放行）、已验证样本处理、出样；识别与追踪：检测样本管有无管盖；自动条码扫描追踪样本；条码读取后向中间件发送样本ID、位置、管盖信息并发起路径询问；将样本ID及路径信息写入运载器底部RFID，减少扫码次数、降低扫码故障率。</div>
+                            <div class="module-block"><strong>离心模块</strong> 处理通量：400试管/小时（离心时长10min）；核心操作：自动加载、配平、卸载；相对2个Rack平衡重量最大相差45g；拓展性：支持无限拓展，可单独作为单机使用；自定义参数：离心时间、转速、温度均可自定义，灵活性高；适配设备：Hettich Rotanta 460 RCS离心机；设备参数：带温控（-20℃~40℃）；4×24位置；最大转速4500rpm、离心力4200g；适用场景：完全满足病毒、传染病项目的离心要求。</div>
+                            <div class="module-block"><strong>去盖模块</strong> 处理通量：600管/小时；适配试管：多种尺寸，可自动识别试管高度及直径（13x75mm至16x100mm）；识别能力：自动识别无盖管、破裂管、粘连管；开盖方式：旋转式开盖，过程平稳，有效避免气溶胶生物危害；适配管盖：可去除橡胶盖、螺旋盖等多种试管盖；辅助功能：内置管盖废料箱，满箱时向用户警示（废料箱可容纳2500个管盖）。</div>
+                            <!-- 分析仪接口模块已删除 -->
+                            <div class="module-block"><strong>加盖模块</strong> 处理通量：500管/小时；适配管盖：圆锥形头盖，支持多种试管；处理对象：不同类型/尺寸的原始试管、分杯后的二级管；容量：盖子存储量2000个；加载方式：倾倒式不间断加载；盖子运转流程：倾倒口→料斗→碗→直线槽→抓手。</div>
+                            <div class="module-block"><strong>在线存储模块</strong> 处理通量：700管/小时；存储能力：单台可存储14800管，最多可拓展2台；存储温度：4--8℃；配置特点：4种不同存储配置，可自定义样本存储时间，样本到期自动卸载；核心功能：智能检索、自动复查、自动质控；配备两个独立垃圾箱。</div>
+                            <div class="module-block"><strong>缓冲模块</strong> 工作容量：170管；核心作用：存储空装载器，按需释放；存放待处理样品；避免主轨道堵车；实现急诊样本超车；配置建议：样本集中且日样本量超1000个时，建议配备。</div>
+                            <div class="module-block"><strong>轨道模块</strong> 尺寸规格：多种型号，含600mm、900mm、1200mm、1500mm、1800mm、2100mm、2400mm；造型类型：L型、T型、Z型、U型弯轨；核心特点：轨道可重复利用、自由拼接，适配流水线不同布局需求。</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 常见快捷键及Excel函数 -->
+                <div class="collapsible-card">
+                    <div class="card-header"><i class="fas fa-keyboard"></i> 常见快捷键及Excel函数 <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span></div>
+                    <div class="card-detail">
+                        <div class="detail-content">
+                            <h3>通用办公快捷键（Word/Excel/PPT 通用）</h3>
+                            <table><tr><th>快捷键</th><th>功能</th><th>高频使用场景</th></tr>
+                                <tr><td>Ctrl+C</td><td>复制</td><td>所有内容复用</td></tr>
+                                <tr><td>Ctrl+V</td><td>粘贴</td><td>所有内容复用</td></tr>
+                                <tr><td>Ctrl+X</td><td>剪切</td><td>内容移动</td></tr>
+                                <tr><td>Ctrl+Z</td><td>撤销</td><td>操作失误恢复</td></tr>
+                                <tr><td>Ctrl+S</td><td>保存</td><td>防止数据丢失</td></tr>
+                                <tr><td>Ctrl+A</td><td>全选</td><td>批量编辑</td></tr>
+                                <tr><td>Ctrl+B</td><td>加粗</td><td>重点标注</td></tr>
+                                <tr><td>Ctrl+I</td><td>斜体</td><td>重点标注</td></tr>
+                                <tr><td>Ctrl+U</td><td>下划线</td><td>重点标注</td></tr>
+                                <tr><td>Ctrl+F</td><td>查找</td><td>快速定位</td></tr>
+                                <tr><td>Ctrl+H</td><td>替换</td><td>批量修改</td></tr>
+                                <tr><td>Ctrl+P</td><td>打印</td><td>文档输出</td></tr>
+                                <tr><td>Win+D</td><td>回到桌面</td><td>临时切屏、快速找文件</td></tr>
+                            </table>
+                            <h3>Excel专属快捷键（数据处理高频）</h3>
+                            <table><tr><th>快捷键</th><th>功能</th><th>高频使用场景</th></tr>
+                                <tr><td>Alt+=</td><td>快速插入求和公式</td><td>数据列/行总和统计</td></tr>
+                                <tr><td>Ctrl+Enter</td><td>批量填充相同内容</td><td>多单元格统一录入</td></tr>
+                                <tr><td>Ctrl+；</td><td>插入当前日期</td><td>考勤、台账、报表时间记录</td></tr>
+                                <tr><td>Ctrl+Shift+；</td><td>插入当前时间</td><td>考勤、任务完成时间记录</td></tr>
+                                <tr><td>Ctrl+Shift+↓/↑/←/→</td><td>选中连续有数据区域</td><td>快速框选统计数据</td></tr>
+                                <tr><td>Ctrl+1</td><td>打开单元格格式设置窗口</td><td>调整数字格式、边框、对齐方式、填充色</td></tr>
+                                <tr><td>Ctrl+Shift+L</td><td>为选中区域添加筛选按钮</td><td>数据按条件筛选</td></tr>
+                                <tr><td>Tab</td><td>向右切换单元格</td><td>连续录入数据</td></tr>
+                                <tr><td>Shift+Tab</td><td>向左切换单元格</td><td>连续录入数据</td></tr>
+                            </table>
+                            <h3>Excel核心统计分析函数（直接套用·带实操示例）</h3>
+                            <h4>基础求和/计数</h4>
+                            <table><tr><th>函数</th><th>公式格式</th><th>核心作用</th><th>实操示例</th></tr>
+                                <tr><td>SUM</td><td>=SUM(数据区域)</td><td>计算指定区域数值总和</td><td>=SUM(A1:A10) 办公费用总和</td></tr>
+                                <tr><td>COUNT</td><td>=COUNT(数据区域)</td><td>统计区域内数字单元格个数</td><td>=COUNT(B1:B20) 有效考勤天数</td></tr>
+                                <tr><td>COUNTA</td><td>=COUNTA(数据区域)</td><td>统计区域内所有非空单元格个数</td><td>=COUNTA(C1:C30) 已提交报表人数</td></tr>
+                                <tr><td>COUNTBLANK</td><td>=COUNTBLANK(数据区域)</td><td>统计区域内空单元格个数</td><td>=COUNTBLANK(D1:D50) 未打卡员工数</td></tr>
+                            </table>
+                            <h4>平均值/最值分析</h4>
+                            <table><tr><th>函数</th><th>公式格式</th><th>核心作用</th><th>实操示例</th></tr>
+                                <tr><td>AVERAGE</td><td>=AVERAGE(数据区域)</td><td>计算指定区域数值平均值</td><td>=AVERAGE(A1:A12) 月均办公费用</td></tr>
+                                <tr><td>MAX</td><td>=MAX(数据区域)</td><td>查找指定区域内最大数值</td><td>=MAX(B1:B20) 最高员工差旅费</td></tr>
+                                <tr><td>MIN</td><td>=MIN(数据区域)</td><td>查找指定区域内最小数值</td><td>=MIN(C1:C30) 最低办公用品单价</td></tr>
+                            </table>
+                            <h4>条件统计（核心高频）</h4>
+                            <table><tr><th>函数</th><th>公式格式</th><th>核心作用</th><th>实操示例</th></tr>
+                                <tr><td>SUMIF</td><td>=SUMIF(条件区域,条件,求和区域)</td><td>按1个条件计算数值总和</td><td>=SUMIF(A1:A10,"销售部",B1:B10)</td></tr>
+                                <tr><td>COUNTIF</td><td>=COUNTIF(条件区域,条件)</td><td>按1个条件统计单元格个数</td><td>=COUNTIF(A1:A50,"行政部")</td></tr>
+                                <tr><td>SUMIFS</td><td>=SUMIFS(求和区域,条件区域1,条件1,条件区域2,条件2)</td><td>按多个条件计算数值总和</td><td>=SUMIFS(B1:B10,A1:A10,"销售部",C1:C10,"1月")</td></tr>
+                                <tr><td>COUNTIFS</td><td>=COUNTIFS(条件区域1,条件1,条件区域2,条件2)</td><td>按多个条件统计单元格个数</td><td>=COUNTIFS(A1:A50,"行政部",B1:B50,">=5")</td></tr>
+                            </table>
+                            <h4>数据查找+数值规整</h4>
+                            <table><tr><th>函数</th><th>公式格式</th><th>核心作用</th><th>实操示例</th></tr>
+                                <tr><td>VLOOKUP</td><td>=VLOOKUP(查找关键词,查找区域,返回列数,0)</td><td>按关键词查找并返回对应数据</td><td>=VLOOKUP(C1,A1:B10,2,0) 按姓名查考勤</td></tr>
+                                <tr><td>ROUND</td><td>=ROUND(数值/单元格,保留小数位数)</td><td>将数值按指定小数位四舍五入</td><td>=ROUND(A1,2) 金额保留2位小数</td></tr>
+                            </table>
+                            <div class="note-box"><i class="fas fa-exclamation-triangle"></i> <strong>新手必看·函数使用避坑规则：</strong> 1.所有Excel公式必须以等号=开头；2.公式中条件文字/符号需用英文双引号""包裹（如"销售部"）；3.数据区域可直接用鼠标拖拽选中；4.VLOOKUP函数最后一位固定写0（精准匹配）；5.多条件函数中条件区域和求和/计数区域需一一对应。</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 业务报销标准 -->
+                <div class="collapsible-card">
+                    <div class="card-header"><i class="fas fa-file-invoice"></i> 业务报销标准及相关知识 <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span></div>
+                    <div class="card-detail">
+                        <div class="detail-content">
+                            <h3>一、销售人员（区域总监/副总监、区域经理、地区/销售经理）</h3>
+                            <table><tr><th>费用类型</th><th>区域总监/副总监</th><th>区域经理</th><th>地区/销售经理</th></tr>
+                                <tr><td>住宿费</td><td>≤360/天</td><td>≤300/天</td><td>≤280/天</td></tr>
+                                <tr><td>常驻地市内交通费</td><td>≤30/天</td><td>≤30/天</td><td>≤30/天</td></tr>
+                                <tr><td>出差地市内交通费</td><td>≤80/天</td><td>≤50/天</td><td>≤50/天</td></tr>
+                                <tr><td>埠间交通费</td><td colspan="3">实报实销</td></tr>
+                                <tr><td>出差地餐补</td><td colspan="3">80/天（早20/中30/晚30）</td></tr>
+                                <tr><td>常驻地餐补</td><td colspan="3">30/天（早中晚各10）</td></tr>
+                                <tr><td>手机费</td><td>≤400/月</td><td>≤300/月</td><td>≤300/月</td></tr>
+                                <tr><td>车补</td><td>≤2500/月</td><td>≤2300/月</td><td>≤2300/月</td></tr>
+                                <tr><td>月度交际费</td><td>5000元/月档实报实销</td><td>4000元/月档实报实销</td><td>3000元/月档实报实销</td></tr>
+                                <tr><td>备用金额度</td><td>正式10000（无试用期）</td><td>正式8000（无试用期）</td><td>试用期4000/正式8000</td></tr>
+                            </table>
+                            <div class="note-box"><strong>专属注意事项：</strong> 住宿费：北上深×1.5、广杭×1.3；7-9月旺季×1.2；两人同住按总额80%报销，常驻地住宿费不报销；私车公用：需提交申请表+驾照/行驶证复印件，所有交通费合并在车补内实报实销，不建议长距离自驾；埠间交通：机票由总部统一采购，单人出差机场直打车费不报销，乘坐席位限经济舱/高铁二等座等；餐补：酒店含早/宴请/会议用餐无对应补贴，西藏地区额外+50/天，回总部参会/培训无餐补；交际费：超标准需事前经区域总监审批，单张发票≥2000元附招待审批单，KTV/足浴/购物卡不予报销。</div>
+                            <h3>二、工程师/技术专员岗位</h3>
+                            <table><tr><th>费用类型</th><th>技术主管/副主管</th><th>三级首席及以上技术组长</th><th>工程师/专员</th></tr>
+                                <tr><td>住宿费</td><td>260/天</td><td>260/天</td><td>240/天</td></tr>
+                                <tr><td>常驻地市内交通费</td><td>≤30/天</td><td>≤30/天</td><td>≤30/天</td></tr>
+                                <tr><td>出差地市内交通费</td><td>≤30/天</td><td>≤30/天</td><td>≤20/天</td></tr>
+                                <tr><td>埠间交通费</td><td colspan="3">实报实销</td></tr>
+                                <tr><td>出差地餐补</td><td colspan="3">80/天</td></tr>
+                                <tr><td>常驻地餐补</td><td colspan="3">30/天</td></tr>
+                                <tr><td>手机费</td><td>≤300/月</td><td>10元/天</td><td>无</td></tr>
+                                <tr><td>车补</td><td colspan="3">无</td></tr>
+                                <tr><td>月度交际费</td><td colspan="3">按对应级别实报实销</td></tr>
+                                <tr><td>备用金额度</td><td>正式6000（无试用期）</td><td>正式6000（无试用期）</td><td>试用期3000/正式5000</td></tr>
+                            </table>
+                            <div class="note-box"><strong>专属注意事项：</strong> 住宿费：无需通过携程商旅预订，北上深×1.5、广杭×1.3、7-9月×1.2，两人同住按总额80%报销；交通费：原则上不建议开车出差，如需自驾，埠间按高铁二等座、市内按对应标准报销，票据需与行程一致；餐补：同销售人员规则，酒店含早/宴请/会议用餐无补贴，西藏地区+50/天，回总部参会/培训无餐补；办公类费用（快递/打印/复印）：实报实销，需提供发票+快递单/文印店盖章收据，优先在办事处打印。</div>
+                            <h3>三、商务岗位（商务主管/组长、商务助理）</h3>
+                            <table><tr><th>费用类型</th><th>商务主管/组长</th><th>商务助理</th></tr>
+                                <tr><td>住宿费</td><td>≤300/天</td><td>≤280/天</td></tr>
+                                <tr><td>常驻地市内交通费</td><td>无</td><td>无</td></tr>
+                                <tr><td>出差地市内交通费</td><td>≤50/天</td><td>≤50/天</td></tr>
+                                <tr><td>埠间交通费</td><td colspan="2">实报实销</td></tr>
+                                <tr><td>出差地餐补</td><td colspan="2">80/天</td></tr>
+                                <tr><td>常驻地餐补</td><td colspan="2">无</td></tr>
+                                <tr><td>手机费</td><td colspan="2">≤200/月</td></tr>
+                                <tr><td>车补</td><td colspan="2">无</td></tr>
+                                <tr><td>月度交际费</td><td colspan="2">1000元/月档实报实销</td></tr>
+                                <tr><td>备用金额度</td><td colspan="2">正式6000（无试用期）</td></tr>
+                            </table>
+                            <div class="note-box"><strong>专属注意事项：</strong> 住宿费：需通过携程商旅预订（本人使用），北上深×1.5、广杭×1.3、7-9月×1.2；会议住宿原则两人一间，常驻地住宿费不报销；交通费：仅报销出差地市内交通，票据需为正规打车/客运发票，与出差行程、日报一致；餐补：酒店含早/宴请/会议用餐无对应补贴，西藏地区+50/天，回总部参会/培训无餐补；办公类费用（快递/打印/复印/传真）：实报实销，快递需提供发票+快递单，文印类需带店章收据，无法提供发票可替票冲抵；交际费：单张发票≥2000元附招待审批单，KTV/足浴/购物卡不予报销，办事处月度聚餐80元/人、每月限1次。</div>
+                            <h3>四、三类岗位通用注意事项</h3>
+                            <ul class="inline-list">
+                                <li><strong>报销时限</strong>：按月汇总差旅费，驻外人员次月15日前将报销单提交至汇联易线上报销系统。</li>
+                                <li><strong>票据要求</strong>：所有费用提供真实正规发票，交通/快递等票据需与行程、日报一致，手机费发票与账单月份匹配且当月报销。</li>
+                                <li><strong>备用金</strong>：仅用于差旅合规费用，年底统一对账冲平，次年需重新申请。</li>
+                                <li><strong>礼品采购</strong>：节日礼品单品≤500元/件，公司每年统一采购2次，单独采购在标准内自行报销。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右：业务流程指引板块 -->
+        <div class="panel" id="panel-guide">
+            <h2><i class="fas fa-diagram-project"></i> 业务流程指引板块</h2>
+            <div class="card-stack">
+                <!-- 政策申请流程及审核要点（修订后） -->
+                <div class="collapsible-card">
+                    <div class="card-header"><i class="fas fa-file-import"></i> 政策申请流程及审核要点 <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span></div>
+                    <div class="card-detail">
+                        <div class="detail-content">
+                            <p><strong>政策申请流程：</strong> 由销售填写提交→驻外商务初审→总部商务复审（需与流水线产品组确认配置及成本报价）→区域总监签字→流水线总监签字→营销总监签字。注：营销总监签字后，总部商务发给驻外时请邮件抄送流水线商务。</p>
+                            <h4>政策申请审核要点：</h4>
+                            <ul class="inline-list">
+                                <li>具体配置及成本价需和流水线产品组核对。</li>
+                                <li>注意成本价及经销商价总价是否正确。</li>
+                                <li>智慧大屏正常情况下需销售出库，如有特殊情况需赠送，需在申请里面单独注明。</li>
+                                <li>如需特殊开票，需在申请中注明，注意：前处理系统和设备都可以开安装培训费的发票，但设备可以开软件的票，前处理系统不能开软件的票。</li>
+                                <li>涉及到008生化仪，需提前和流水线商务确认其库存情况，配套的日立生化试剂，耗材，电极，安装包等均让经销商找当地日立代理商购买，我司只销售设备，同时008售后情况需与流水线产品组确认好（注：008客户至少需采购6个和光试剂，如不用则需缴纳相关费用。同时客户如需开放大于15个非配套通道，则需缴纳开放通道费用）。</li>
+                                <li>涉及到与医院原有设备的合并考核的，需写清楚原有设备的还款情况，返利情况，维保情况。</li>
+                                <li><strong>申请最后一页需附上相关布局图。</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- 合同流程及审核要点（修订后） -->
+                <div class="collapsible-card">
+                    <div class="card-header"><i class="fas fa-file-signature"></i> 合同流程及审核要点 <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span></div>
+                    <div class="card-detail">
+                        <div class="detail-content">
+                            <p><strong>合同流程：</strong> 销售拟定合同→驻外商务初审→总部商务复审→商务部经理复审→合同签订。注：合同确认后，总部商务发给驻外时请邮件抄送流水线商务。</p>
+                            <h4>合同审核要点：</h4>
+                            <ul class="inline-list">
+                                <li>T1、T8的存货编码为一整个，因此前处理无需分项报价，只需在合同附件中列出详细配置清单即可。</li>
+                                <li>注意合同与申请条款是否一致。</li>
+                                <li>智慧大屏为销售时，需在货物明细中单独列出，别遗漏。</li>
+                                <li>涉及多台设备合并考核的：需注意合并考核设备的试剂配送权及产权是否为同一经销商？原有设备的设备分期款是否已付清？原有设备是否已返利，剩余多少未返？总返利金额=新增设备金额+未返利金额。</li>
+                                <li>涉及到试剂返利时，需写清楚耗材，外购生化试剂，赠送奖励试剂是否含在任务量中。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- 报计划流程及周期（修订后） -->
+                <div class="collapsible-card">
+                    <div class="card-header"><i class="fas fa-calendar-check"></i> 报计划流程及周期 <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span></div>
+                    <div class="card-detail">
+                        <div class="detail-content">
+                            <ul class="inline-list">
+                                <li><strong>T8流水线报计划：</strong>需附上客户签字版布局图/领导签字版政策申请/合同/付款截图，由总部商务发邮箱给吴春春报计划，需注明单子进度及预计发货时间，同时如有特殊需要也需注明（报计划到发货，正常需至少10天）。</li>
+                                <li><strong>赛默飞流水线报计划：</strong>需附上客户签字版布局图/领导签字版政策申请/合同/付款截图，由总部商务发邮箱给流水线商务报计划及吴春春，需注明单子进度及预计发货时间，同时如有特殊需要也需注明（需提前和流水线产品组确认库存情况，如确认有货的情况下，进口赛默飞可直接发货，国产TI报计划到发货至少需一周时间）。</li>
+                                <li><strong>一体机：</strong>需提前确认好库存情况，如无库存，正常需一周产出。</li>
+                                <li><strong>如涉及到008设备需提前和流水线产品组确认好库存情况。如无库存，正常采购流程需一个月左右时间。</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- 智慧大屏相关 (安装场景完整，含修订后的打单细节) -->
+                <div class="collapsible-card">
+                    <div class="card-header"><i class="fas fa-tv"></i> 智慧大屏相关 <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span></div>
+                    <div class="card-detail">
+                        <div class="detail-content">
+                            <h4>申请及合同中的书写</h4>
+                            <p>由于智慧显示系统为外购产品，需要单独分摊价格开票。</p>
+                            <p>例：政策申请：</p>
+                            <table><tr><th>名称</th><th>型号</th><th>商标</th><th>单位</th><th>数量</th><th>成本总价</th><th>经销总价</th></tr><tr><td>智慧显示系统</td><td>/</td><td>/</td><td>套</td><td>1</td><td>9900.00</td><td>10000.00</td></tr></table>
+                            <p>合同货物明细：</p>
+                            <table><tr><th>名称</th><th>型号</th><th>商标</th><th>单位</th><th>数量</th><th>单价(元)</th><th>总价(元)</th><th>注册证/备案编号</th></tr><tr><td>智慧显示系统</td><td>/</td><td>/</td><td>套</td><td>1</td><td>10000.00</td><td>10000.00</td><td>/</td></tr></table>
+                            <p>合同附件清单：</p>
+                            <table><tr><th>名称</th><th>型号</th><th>商标</th><th>单位</th><th>数量</th></tr><tr><td>智慧显示系统</td><td>一体机</td><td>/</td><td>台</td><td>1</td></tr><tr><td></td><td>平板</td><td>/</td><td>台</td><td>1</td></tr><tr><td></td><td>无线网卡</td><td>/</td><td>个</td><td>1</td></tr><tr><td></td><td>路由器</td><td>/</td><td>个</td><td>1</td></tr></table>
+                            <h4>智慧大屏请购流程：</h4>
+                            <p>区域工程师填写《大屏物料模板》→总部商务审核→流水线商务请购→厂家发货至终端客户处→收货后，工程师返回签收单（工程师电子签或手签拍照均可）→工程师联系流水线商务进行大屏预约安装→大屏虚拟入库→入库后，流水线商务通知总部商务进行打单开票处理。</p>
+                            <h4>注意事项</h4>
+                            <ul>
+                                <li>智慧大屏请购到终端到货，货期通常为2-3周。</li>
+                                <li><strong>大屏安装：</strong>
+                                    <ul style="margin-top:0.3rem; list-style-type:disc; padding-left:1.5rem;">
+                                        <li><strong>挂式安装：</strong>此种安装方案，默认厂家标配挂式支架（适用于墙面无特殊材质，且墙体无空心的情况），由厂家免费安装。</li>
+                                        <li><strong>立式安装：</strong>如果科室墙体有空心的情况，则推荐立式安装。厂家不标配立式可移动支架，需区域自行购买并报销。此种方式，由厂家免费安装。</li>
+                                        <li><strong>吊式安装：</strong>如以上两种安装方式均不适合，则需采用吊式安装。厂家不标配吊装支架，需区域自行购买并报销，同时此种安装方式复杂，往往需要多名师傅协助，会加收一定安装费，需区域自行支付并报销（不推荐，建议优先选择前两种方式，方便快捷，且成本低）。</li>
+                                    </ul>
+                                </li>
+                                <li><strong>大屏打单：</strong>虚拟入库后，由流水线商务通知总部商务打单，临时物料需要第一时间处理！！<br>
+                                    ①无需开票，则直接打0金额出库，<br>
+                                    ②如需开票，则按照合同签订金额进行比例分摊打单。分摊比例示例如下：<br>
+                                    500303000301 一体机 1个 5600元/5700元<br>
+                                    500303000401 平板 1个 4000元<br>
+                                    500303000501 无线网卡 1个 100元<br>
+                                    500303000601 路由器 1个 200元<br>
+                                    注意：开票前由总部商务根据客户实际需求和财务确认开票名称，可按合同名称或系统实际打单名称进行开票（二选一）。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- 打单注意事项（修订后：电脑桌板→电脑桌，其他细节） -->
+                <div class="collapsible-card">
+                    <div class="card-header"><i class="fas fa-print"></i> 打单注意事项 <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span></div>
+                    <div class="card-detail">
+                        <div class="detail-content">
+                            <h4>1、日立生化仪打单</h4>
+                            <p>1.1 凡涉及到日立008生化仪从我司出库，必配可移动式电脑桌（合同没体现，打单时注意别遗漏）。</p>
+                            <p>1.2 日立008生化仪打单时需注意生化安装包，生化安装培训耗材，电极，B-Gate等是否需要配套打单。</p>
+                            <h4>2、CX8打单</h4>
+                            <p>2.1 CX8的SPS04（开闭盖）可以作为选配模块，若医院不需要，需要单独告知。</p>
+                            <p>2.2 CX8有两种形式：1. C8单机+X8单机；2. CX8一体机。常规默认为一体机形式，设备为1个序列号，如果客户需要体现2个序列号，则分开签订，在合同、报计划、打单时特别注意。</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 各区域相关资料提交（修订后） -->
+                <div class="collapsible-card">
+                    <div class="card-header"><i class="fas fa-folder-open"></i> 各区域相关资料提交 <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span></div>
+                    <div class="card-detail">
+                        <div class="detail-content">
+                            <ul class="inline-list">
+                                <li>申请/合同/布局图走完流程后，区域商务同步抄送邮件给流水线商务。设备发货后1个月内，需由销售填写谈话纪要，区域商务发送至流水线商务；设备装机后，医院签收确认，总部商务收到装机单同步抄送给流水线商务。</li>
+                                <li>每月15日前，各区域需提交本区域最新的流水线及一体机意向表，由各区域驻外商务收集整理好区域意向信息，发送至袁总，别总，区总的邮箱，同步抄送流水线商务（注意：需明确标注机型，所需数量，意向进度及意向阶段。如已发货则代表该意向完成，可在意向表中删除，删除情况在邮件中标注即可）。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-note"><i class="far fa-copyright"></i> 内容完全依据修订后文档，仅对表述进行专业精炼，未增删其他信息。所有附件图片已删除。</div>
+</div>
+
+<script>
+    document.querySelectorAll('.collapsible-card').forEach(card => {
+        const header = card.querySelector('.card-header');
+        header.addEventListener('click', (e) => {
+            e.stopPropagation();
+            card.classList.toggle('active');
+        });
+    });
+
+    document.getElementById('nav-learn').addEventListener('click', () => {
+        document.getElementById('panel-learn').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('nav-guide').addEventListener('click', () => {
+        document.getElementById('panel-guide').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+</script>
+</body>
+</html>
